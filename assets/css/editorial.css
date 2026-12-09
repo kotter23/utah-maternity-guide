@@ -1,0 +1,489 @@
+/* ==========================================================================
+   Utah Maternity & Birth Guide — Calm Editorial Design System
+   Designed for expecting mothers: serene, clear, mobile-first, uncluttered.
+   ========================================================================== */
+
+:root {
+  --bg: #FAF7F2;
+  --bg-soft: #F3EDE4;
+  --bg-tint: #F7F2EB;
+  --surface: #FFFFFF;
+  --surface-warm: #FDFBF8;
+  --ink: #2A231F;
+  --ink-soft: #5D544D;
+  --ink-muted: #8A7F76;
+  --clay: #B56A4E;
+  --clay-dark: #9B543A;
+  --clay-soft: #F6EBE4;
+  --sage: #586E56;
+  --sage-soft: #EDF2EC;
+  --slate: #436478;
+  --slate-soft: #EAF1F5;
+  --gold: #B68F5A;
+  --border: #EAE2D7;
+  --border-strong: #DACFC1;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --shadow-xs: 0 2px 10px rgba(42, 35, 31, 0.035);
+  --shadow-sm: 0 8px 28px rgba(42, 35, 31, 0.055);
+  --shadow-md: 0 18px 48px rgba(42, 35, 31, 0.09);
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--bg);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Typography helpers */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+  background: var(--sage-soft);
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Sticky Frosted Navigation
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.25s var(--ease);
+}
+
+.site-header.scrolled {
+  box-shadow: 0 4px 20px rgba(42, 35, 31, 0.05);
+}
+
+.nav-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav-brand {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brand-eyebrow {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.nav-link:hover {
+  color: var(--ink);
+  background: rgba(42, 35, 31, 0.045);
+}
+
+.nav-link.active {
+  color: var(--ink);
+  background: var(--bg-soft);
+  font-weight: 600;
+}
+
+.nav-cta {
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--clay);
+  padding: 9px 20px;
+  border-radius: var(--radius-pill);
+  margin-left: 6px;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  box-shadow: 0 4px 14px rgba(181, 106, 78, 0.24);
+}
+
+.nav-cta:hover {
+  background: var(--clay-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(181, 106, 78, 0.3);
+}
+
+.nav-cta.active {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+/* Mobile Menu Button */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 24px 22px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.mobile-menu.open {
+  display: flex;
+}
+
+.mobile-menu .nav-link,
+.mobile-menu .nav-cta {
+  margin-left: 0;
+  padding: 12px 16px;
+  text-align: left;
+  border-radius: var(--radius-sm);
+}
+
+.mobile-menu .nav-cta {
+  text-align: center;
+  margin-top: 6px;
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .brand-name {
+    font-size: 21px;
+  }
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--clay);
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(181, 106, 78, 0.24);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--clay-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(181, 106, 78, 0.32);
+}
+
+.btn-primary:disabled {
+  background: #D9CEC2;
+  color: #8C8279;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover {
+  border-color: var(--clay);
+  color: var(--clay-dark);
+  transform: translateY(-2px);
+}
+
+.btn-soft {
+  background: var(--bg-soft);
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.btn-soft:hover {
+  background: #E8DFD3;
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.btn-dark:hover {
+  background: #3D342F;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Page Hero Banner (Subpages)
+   ========================================================================== */
+.page-hero {
+  padding: 52px 0 36px;
+  text-align: center;
+}
+
+.page-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 500;
+  line-height: 1.12;
+  margin: 14px auto 14px;
+  max-width: 760px;
+}
+
+.page-hero-sub {
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   Editorial Footer
+   ========================================================================== */
+.site-footer {
+  background: #231E1B;
+  color: #E8E0D7;
+  padding: 64px 0 36px;
+  margin-top: 84px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+@media (min-width: 780px) {
+  .footer-grid {
+    grid-template-columns: 1.8fr 1fr 1fr;
+    gap: 48px;
+  }
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.footer-desc {
+  font-size: 14px;
+  color: #B4AAA0;
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0;
+}
+
+.footer-heading {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #D2A88B;
+  margin: 0 0 16px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  font-size: 14.5px;
+  color: #E3DBD2;
+  transition: color 0.2s var(--ease);
+}
+
+.footer-links a:hover {
+  color: #FFFFFF;
+}
+
+.footer-bottom {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: #938980;
+}
+
+/* ==========================================================================
+   Utility & Print
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
+}
