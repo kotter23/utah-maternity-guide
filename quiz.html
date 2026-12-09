@@ -430,6 +430,180 @@
       text-align: center;
     }
 
+    /* Matched Midwives & OB-GYNs Panel */
+    .matched-clinicians {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 34px);
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .clinician-head {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .clinician-head h3 {
+      font-size: clamp(24px, 3vw, 30px);
+      margin: 6px 0 4px;
+    }
+
+    .clinician-head p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin: 0;
+      max-width: 620px;
+    }
+
+    .clinician-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: fit-content;
+      max-width: 100%;
+      background: var(--bg-soft);
+      padding: 5px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .clinician-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .clinician-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(42, 35, 31, 0.08);
+    }
+
+    .clinician-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .clinician-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .clinician-card {
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .clinician-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .clinician-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .clinician-cred {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .clinician-cred.ob {
+      color: var(--slate);
+      background: var(--slate-soft);
+    }
+
+    .clinician-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .clinician-addr {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .clinician-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .clinician-phone {
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .clinician-phone:hover {
+      color: var(--clay);
+    }
+
+    .clinician-verify {
+      color: var(--clay);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .clinician-verify:hover {
+      text-decoration: underline;
+    }
+
+    .clinician-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .clinician-foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     .consult-card h3 {
       font-size: 28px;
       margin-bottom: 8px;
@@ -751,6 +925,30 @@
           </div>
 
           <div class="match-grid" id="abm-match-cards-container"></div>
+
+          <!-- Matched Midwives & OB-GYNs Section -->
+          <div class="matched-clinicians" id="abm-clinicians-box" style="display:none;">
+            <div class="clinician-head">
+              <div>
+                <span class="eyebrow">Next Question: Who Should Attend Your Birth?</span>
+                <h3 id="abm-clinicians-title">Midwives &amp; OB-GYNs Nearby</h3>
+                <p id="abm-clinicians-sub">Active licensed midwives and OB-GYN physicians near your matched location. Always confirm current hospital admitting privileges when calling.</p>
+              </div>
+              <div class="clinician-tabs" role="tablist">
+                <button type="button" class="clinician-tab active" id="tab-cnm" onclick="abmSwitchClinicianTab('cnm')">Hospital Midwives (CNM)</button>
+                <button type="button" class="clinician-tab" id="tab-obgyn" onclick="abmSwitchClinicianTab('obgyn')">OB-GYN Doctors</button>
+                <button type="button" class="clinician-tab" id="tab-ldem" onclick="abmSwitchClinicianTab('ldem')">Home / Birth Center</button>
+              </div>
+            </div>
+            <div class="clinician-grid" id="abm-clinicians-grid"></div>
+            <div class="clinician-foot">
+              <span>Synced from the federal CMS NPI Registry &middot; <a href="https://secure.utah.gov/llv/search/index.html" target="_blank" rel="noopener" class="clinician-verify">Verify license on Utah DOPL &#8599;</a></span>
+              <div class="clinician-foot-links">
+                <a href="directory.html?cat=midwife" id="abm-all-midwives-link" class="btn btn-soft" style="min-height:36px;padding:6px 14px;font-size:12.5px;">Browse All Nearby Midwives &rarr;</a>
+                <a href="directory.html?cat=obgyn" id="abm-all-obgyns-link" class="btn btn-soft" style="min-height:36px;padding:6px 14px;font-size:12.5px;">Browse All OB-GYNs &rarr;</a>
+              </div>
+            </div>
+          </div>
 
           <div class="consult-card">
             <h3 id="abm-consult-title">Ready to chat about your birth team?</h3>
@@ -1194,6 +1392,106 @@
         ? `https://andiphotoandfilm.com/contact/?name=${encodeURIComponent(clientData.name)}&email=${encodeURIComponent(clientData.email)}&due_date=${encodeURIComponent(clientData.dueDate)}&hospital=${encodeURIComponent(matchLabel)}`
         : 'https://andiphotoandfilm.com/contact';
       document.getElementById('abm-consult-btn-link').href = contactUrl;
+
+      // Render matched Midwives & OB-GYNs for this venue/region
+      abmCurrentMatch = { primary, isHomeBirth, isHighRisk };
+      abmActiveClinicianTab = (isHomeBirth || primary.isBirthCenter) && !isHighRisk ? 'ldem' : (userAnswers.setting === 'hosp_high' || isHighRisk ? 'obgyn' : 'cnm');
+      abmRenderClinicians();
+    }
+
+    let npiClinicians = [];
+    let abmCurrentMatch = null;
+    let abmActiveClinicianTab = 'cnm';
+
+    fetch('assets/data/utah-providers.json')
+      .then(r => r.json())
+      .then(d => {
+        npiClinicians = d.providers || [];
+        if (abmCurrentMatch) abmRenderClinicians();
+      })
+      .catch(() => {});
+
+    function abmSwitchClinicianTab(tab) {
+      abmActiveClinicianTab = tab;
+      abmRenderClinicians();
+    }
+
+    function abmRenderClinicians() {
+      const box = document.getElementById('abm-clinicians-box');
+      if (!abmCurrentMatch || !npiClinicians.length) return;
+      box.style.display = 'block';
+
+      const { primary, isHomeBirth } = abmCurrentMatch;
+      const countyKey = primary.county.replace(' County', '').split('&')[0].trim();
+      const cityShort = primary.city.split(',')[0].split('/')[0].trim().toLowerCase();
+
+      ['cnm', 'obgyn', 'ldem'].forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (el) el.classList.toggle('active', t === abmActiveClinicianTab);
+      });
+
+      const titleEl = document.getElementById('abm-clinicians-title');
+      const subEl = document.getElementById('abm-clinicians-sub');
+      if (isHomeBirth) {
+        titleEl.textContent = `Licensed Midwives & Backup Doctors in ${primary.county}`;
+        subEl.textContent = `Browse active Utah home-birth midwives (LDEM/CPM) near ${primary.city}, or switch tabs to see nearby hospital CNMs and OB-GYNs.`;
+      } else if (primary.isBirthCenter) {
+        titleEl.textContent = `Midwives & Nearby Doctors around ${primary.name}`;
+        subEl.textContent = `${primary.name} has its own dedicated midwifery team. You can also explore nearby licensed midwives and hospital backup providers in ${primary.county}.`;
+      } else {
+        titleEl.textContent = `Midwives & OB-GYNs Near ${primary.name}`;
+        subEl.textContent = `Clinicians in ${primary.city} appear first, followed by others in ${primary.county}. Confirm current hospital admitting privileges when booking your first prenatal visit.`;
+      }
+
+      const pool = npiClinicians.filter(p => {
+        const countyMatch = p.county.toLowerCase().includes(countyKey.toLowerCase()) ||
+          (countyKey === 'Davis' && p.county.includes('Weber')) ||
+          (countyKey === 'Weber' && p.county.includes('Davis'));
+        if (!countyMatch) return false;
+        if (abmActiveClinicianTab === 'cnm') return p.role === 'midwife' && p.setting === 'hospital_clinic';
+        if (abmActiveClinicianTab === 'ldem') return p.role === 'midwife' && p.setting === 'home_birth_center';
+        return p.role === 'obgyn';
+      });
+
+      // Sort exact same city first, then alphabetically
+      pool.sort((a, b) => {
+        const aSame = a.city.toLowerCase().includes(cityShort) ? 0 : 1;
+        const bSame = b.city.toLowerCase().includes(cityShort) ? 0 : 1;
+        if (aSame !== bSame) return aSame - bSame;
+        return a.name.localeCompare(b.name);
+      });
+
+      const grid = document.getElementById('abm-clinicians-grid');
+      if (!pool.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--ink-soft);background:var(--surface-warm);border-radius:var(--radius-sm);border:1px dashed var(--border-strong);">No direct listings in this specific tab for ${primary.county}. Explore our full statewide directory below.</div>`;
+      } else {
+        grid.innerHTML = pool.slice(0, 6).map(p => {
+          const sameCity = p.city.toLowerCase().includes(cityShort);
+          const phoneHtml = p.phone ? `<a href="tel:${p.phone.replace(/\D/g,'')}" class="clinician-phone">${p.phone}</a>` : '<span style="color:var(--ink-muted);">Call clinic directory</span>';
+          return `
+            <div class="clinician-card">
+              <div>
+                <div class="clinician-top">
+                  <div class="clinician-name">${p.name}</div>
+                  <span class="clinician-cred ${p.role === 'obgyn' ? 'ob' : ''}">${p.cred}</span>
+                </div>
+                <div class="clinician-sub">${p.sub}${sameCity ? ' &middot; Same city as match' : ''}</div>
+              </div>
+              <div class="clinician-addr">${p.addr ? p.addr + ', ' : ''}${p.city}, UT</div>
+              <div class="clinician-meta-row">
+                ${phoneHtml}
+                <a href="https://secure.utah.gov/llv/search/index.html" target="_blank" rel="noopener" class="clinician-verify">Verify DOPL &#8599;</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const countyParam = encodeURIComponent(countyKey);
+      const mwLink = document.getElementById('abm-all-midwives-link');
+      const obLink = document.getElementById('abm-all-obgyns-link');
+      if (mwLink) mwLink.href = `directory.html?cat=midwife&county=${countyParam}`;
+      if (obLink) obLink.href = `directory.html?cat=obgyn&county=${countyParam}`;
     }
 
     function abmRestartQuiz() {

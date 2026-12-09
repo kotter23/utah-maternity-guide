@@ -64,6 +64,15 @@
       color: var(--ink);
       background: var(--surface-warm);
       cursor: pointer;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    @media (min-width: 680px) {
+      .county-select {
+        width: auto;
+        max-width: 300px;
+      }
     }
 
     .cat-pills {
@@ -175,8 +184,53 @@
     .pill-hospital { background: var(--slate-soft); color: var(--slate); }
     .pill-birthcenter { background: var(--sage-soft); color: #364B34; }
     .pill-midwife { background: #F7F1E4; color: #7C5C24; }
+    .pill-obgyn { background: #F1ECF6; color: #5D4275; }
     .pill-photographer { background: var(--clay-soft); color: var(--clay-dark); }
     .pill-video { background: var(--bg-soft); color: var(--ink-soft); }
+
+    .sub-filter-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sub-filter-bar.open {
+      display: flex;
+    }
+
+    .sub-filter-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .sub-pill {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .sub-pill.active {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    .load-more-wrap {
+      text-align: center;
+      margin: -8px 0 36px;
+    }
 
     .prov-rating {
       font-size: 12.5px;
@@ -406,9 +460,9 @@
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">Statewide Utah Directory</span>
-        <h1 class="page-hero-title">Hospitals, Birth Centers &amp; Birth Pros</h1>
+        <h1 class="page-hero-title">Hospitals, Midwives, OB-GYNs &amp; Birth Pros</h1>
         <p class="page-hero-sub">
-          Explore 50+ verified Utah birthing hospitals, freestanding birth centers, licensed midwives, and documentary birth photographers by county.
+          Explore 28 Utah birthing hospitals, 6 freestanding birth centers, 430+ licensed midwives, 150+ OB-GYN physicians, and documentary birth photographers by county.
         </p>
       </div>
     </section>
@@ -422,7 +476,7 @@
       <!-- Filter Card -->
       <div class="filter-card">
         <div class="filter-row-top">
-          <input type="search" class="search-input" id="u-search" placeholder="Search by hospital, midwife, city, or VBAC..." oninput="uSearch(this.value)">
+          <input type="search" class="search-input" id="u-search" placeholder="Search by hospital, midwife, OB-GYN, city, or VBAC..." oninput="uSearch(this.value)">
           <select class="county-select" id="u-county" onchange="uCounty(this.value)" aria-label="Filter by Utah county">
             <option value="All">All Utah Counties</option>
             <option value="Utah">Utah County</option>
@@ -432,25 +486,37 @@
             <option value="Washington">Washington County (St. George)</option>
             <option value="Iron">Iron County (Cedar City)</option>
             <option value="Central">Central Utah (Juab / Sevier / Millard)</option>
-            <option value="Southern">Southern Utah (Kane / Beaver)</option>
-            <option value="Summit">Summit / Cache</option>
+            <option value="Southern">Southern Utah (Kane / Beaver / Iron)</option>
+            <option value="Summit">Summit / Wasatch / Cache</option>
           </select>
         </div>
 
         <div class="cat-pills">
           <div class="cat-group" id="u-cat-pills">
-            <button type="button" class="cat-pill active" onclick="uCat('All')">All (50)</button>
+            <button type="button" class="cat-pill active" onclick="uCat('All')">Featured Guide (50)</button>
             <button type="button" class="cat-pill" onclick="uCat('hospital')">Hospitals (28)</button>
             <button type="button" class="cat-pill" onclick="uCat('birth_center')">Birth Centers (6)</button>
-            <button type="button" class="cat-pill" onclick="uCat('midwife')">Midwives (11)</button>
+            <button type="button" class="cat-pill" onclick="uCat('midwife')" id="pill-midwife">Midwives (434)</button>
+            <button type="button" class="cat-pill" onclick="uCat('obgyn')" id="pill-obgyn">OB-GYN Doctors (154)</button>
             <button type="button" class="cat-pill" onclick="uCat('photographer')">Photographers (5)</button>
           </div>
           <span class="result-count" id="u-result-count">Showing 50 providers</span>
+        </div>
+
+        <div class="sub-filter-bar" id="u-midwife-sub">
+          <span class="sub-filter-label">Midwife Type:</span>
+          <button type="button" class="sub-pill active" onclick="uMwSub('all')">All Midwives</button>
+          <button type="button" class="sub-pill" onclick="uMwSub('curated')">Featured Practices (11)</button>
+          <button type="button" class="sub-pill" onclick="uMwSub('hospital_clinic')">Hospital / Clinic CNMs (268)</button>
+          <button type="button" class="sub-pill" onclick="uMwSub('home_birth_center')">Home &amp; Birth Center LDEMs (155)</button>
         </div>
       </div>
 
       <!-- Provider Card Grid -->
       <div class="provider-grid" id="u-grid"></div>
+      <div class="load-more-wrap" id="u-load-more-wrap" style="display:none;">
+        <button type="button" class="btn btn-secondary" id="u-load-more-btn" onclick="uLoadMore()">Load More Providers</button>
+      </div>
 
       <!-- Printable PDF Guide Bar -->
       <div class="pdf-card">
@@ -470,7 +536,7 @@
 
       <!-- Disclaimer -->
       <div class="disclaimer-box">
-        <strong>Informational Resource Notice:</strong> Utah Birth Guide by Andi Photo + Film is a community resource, not a healthcare provider or licensing board. Expectant families are encouraged to verify medical credentials directly with the Utah Division of Professional Licensing (DOPL) under Utah Code Ann. &sect; 58-77.
+        <strong>Informational &amp; Registry Notice:</strong> Utah Birth Guide by Andi Photo + Film is a community resource, not a healthcare provider or licensing board. Individual Midwife (CNM / LDEM) and OB-GYN listings are synced from the official federal <strong>CMS NPPES National Provider Registry</strong>. Always confirm current hospital admitting privileges with your clinic and verify active licensing directly on <a href="https://secure.utah.gov/llv/search/index.html" target="_blank" rel="noopener" style="color:var(--clay);font-weight:600;">Utah DOPL &#8599;</a> (Utah Code Ann. &sect; 58-77).
       </div>
 
       <!-- Provider CTA -->
@@ -579,99 +645,239 @@
       let curCat = 'All';
       let curCounty = 'All';
       let curQuery = '';
+      let curMwSub = 'all';
+      let visibleLimit = 24;
+      let npiProviders = [];
 
-      // Support ?cat=midwife deep link from Quiz
+      // Support ?cat=midwife&county=Utah or ?cat=obgyn deep links from Quiz
       const params = new URLSearchParams(window.location.search);
       if (params.get('cat')) {
         curCat = params.get('cat');
+      }
+      if (params.get('county')) {
+        const reqC = params.get('county');
+        const sel = $('u-county');
+        for (let i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value.toLowerCase() === reqC.toLowerCase()) {
+            curCounty = sel.options[i].value;
+            sel.value = curCounty;
+            break;
+          }
+        }
+      }
+
+      function matchesCountyFilter(countyStr) {
+        if (curCounty === 'All') return true;
+        if (curCounty === 'Central') return /(Juab|Sevier|Millard|Sanpete|Carbon|Emery|Wayne)/i.test(countyStr);
+        if (curCounty === 'Southern') return /(Kane|Beaver|Iron|Washington|Garfield)/i.test(countyStr);
+        if (curCounty === 'Summit') return /(Summit|Cache|Wasatch|Box Elder|Morgan)/i.test(countyStr);
+        return countyStr.toLowerCase().includes(curCounty.toLowerCase());
       }
 
       function syncCategoryButtons() {
         document.querySelectorAll('#u-cat-pills .cat-pill').forEach(b => {
           b.classList.toggle('active', b.getAttribute('onclick').includes("'" + curCat + "'"));
         });
+        const mwBar = $('u-midwife-sub');
+        if (mwBar) mwBar.classList.toggle('open', curCat === 'midwife');
+        document.querySelectorAll('#u-midwife-sub .sub-pill').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('onclick').includes("'" + curMwSub + "'"));
+        });
+      }
+
+      function buildCuratedCard(r) {
+        const [id, name, sys, city, county, type, nicu, tubs, vbac, rating, url, cat, email, video] = r;
+        const pillClass = cat === 'hospital' ? 'pill-hospital' : cat === 'birth_center' ? 'pill-birthcenter' : cat === 'midwife' ? 'pill-midwife' : 'pill-photographer';
+        const isFeatured = sys.includes('Featured') || name.includes('Host') || sys.includes('Partner');
+        const videoBadge = video ? `<span class="type-pill pill-video">${video}</span>` : '';
+        const emailBtn = email ? `<a href="mailto:${email}?subject=Inquiry%20via%20Utah%20Birth%20Guide" class="prov-link-btn subtle">Email</a>` : '';
+        const hasVbac = vbac.includes('Allows VBAC') || vbac.includes('VBAC');
+
+        return `
+          <article class="prov-card ${isFeatured ? 'featured' : ''}">
+            <div>
+              <div class="prov-top">
+                <div class="prov-badges">
+                  <span class="type-pill ${pillClass}">${type}</span>
+                  ${videoBadge}
+                </div>
+                <span class="prov-rating">${rating}</span>
+              </div>
+              <h2 class="prov-name"><a href="${url}" target="_blank" rel="noopener">${name}</a></h2>
+              <p class="prov-sub">${sys}</p>
+            </div>
+
+            <div class="prov-specs">
+              <div class="spec-item">
+                <span>VBAC / Care Focus</span>
+                <strong class="${hasVbac ? 'spec-vbac' : ''}">${vbac}</strong>
+              </div>
+              <div class="spec-item">
+                <span>Water &amp; Support</span>
+                <strong>${tubs}</strong>
+              </div>
+              <div class="spec-item">
+                <span>NICU / Backup</span>
+                <strong>${nicu}</strong>
+              </div>
+              <div class="spec-item">
+                <span>Region</span>
+                <strong>${county}</strong>
+              </div>
+            </div>
+
+            <div class="prov-actions">
+              <span class="prov-location">${city}</span>
+              <div class="prov-btn-row">
+                ${emailBtn}
+                <a href="${url}" target="_blank" rel="noopener" class="prov-link-btn">Visit Website &#8599;</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function buildNpiCard(p) {
+        const isOb = p.role === 'obgyn';
+        const pillClass = isOb ? 'pill-obgyn' : 'pill-midwife';
+        const typeLabel = isOb ? 'OB-GYN Physician' : (p.setting === 'hospital_clinic' ? 'CNM Midwife' : 'LDEM / CPM Midwife');
+        const phoneBtn = p.phone ? `<a href="tel:${p.phone.replace(/\D/g, '')}" class="prov-link-btn">${p.phone}</a>` : '';
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ' ' + p.addr + ' ' + p.city + ' UT')}`;
+
+        return `
+          <article class="prov-card">
+            <div>
+              <div class="prov-top">
+                <div class="prov-badges">
+                  <span class="type-pill ${pillClass}">${typeLabel}</span>
+                  <span class="type-pill pill-video">${p.cred}</span>
+                </div>
+                <span class="prov-rating" style="color:var(--sage);font-size:11.5px;">Active NPI</span>
+              </div>
+              <h2 class="prov-name"><a href="${mapsUrl}" target="_blank" rel="noopener">${p.name}</a></h2>
+              <p class="prov-sub">${p.sub}</p>
+            </div>
+
+            <div class="prov-specs">
+              <div class="spec-item">
+                <span>Practice Address</span>
+                <strong>${p.addr || p.city + ', UT'}</strong>
+              </div>
+              <div class="spec-item">
+                <span>City &amp; County</span>
+                <strong>${p.city} &middot; ${p.county}</strong>
+              </div>
+            </div>
+
+            <div class="prov-actions">
+              <a href="https://secure.utah.gov/llv/search/index.html" target="_blank" rel="noopener" class="prov-location" style="text-decoration:underline;text-underline-offset:3px;">Verify on Utah DOPL &#8599;</a>
+              <div class="prov-btn-row">
+                <a href="advertise.html" class="prov-link-btn subtle">Claim Listing</a>
+                ${phoneBtn}
+              </div>
+            </div>
+          </article>
+        `;
       }
 
       function uRender() {
         const grid = $('u-grid');
-        const filtered = _D.filter(r => {
-          const [id, name, sys, city, county, type, nicu, tubs, vbac, rating, url, cat] = r;
-          if (curCat !== 'All' && cat !== curCat) return false;
-          if (curCounty !== 'All') {
-            if (curCounty === 'Central' && !(county.includes('Juab') || county.includes('Sevier') || county.includes('Millard') || county.includes('Sanpete'))) return false;
-            else if (curCounty === 'Southern' && !(county.includes('Kane') || county.includes('Beaver') || county.includes('Iron') || county.includes('Washington'))) return false;
-            else if (curCounty !== 'Central' && curCounty !== 'Southern' && !county.includes(curCounty)) return false;
-          }
-          if (curQuery) {
-            const q = curQuery.toLowerCase();
-            if (!name.toLowerCase().includes(q) && !city.toLowerCase().includes(q) && !sys.toLowerCase().includes(q) && !vbac.toLowerCase().includes(q) && !county.toLowerCase().includes(q)) return false;
-          }
-          return true;
-        });
+        const loadMoreWrap = $('u-load-more-wrap');
+        const loadMoreBtn = $('u-load-more-btn');
+        const q = curQuery.toLowerCase();
 
-        $('u-result-count').textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'provider' : 'providers'}`;
+        let cards = [];
 
-        if (!filtered.length) {
+        if (curCat === 'obgyn') {
+          const obs = npiProviders.filter(p => {
+            if (p.role !== 'obgyn') return false;
+            if (!matchesCountyFilter(p.county)) return false;
+            if (q && !(p.name.toLowerCase().includes(q) || p.city.toLowerCase().includes(q) || p.county.toLowerCase().includes(q) || p.addr.toLowerCase().includes(q) || p.sub.toLowerCase().includes(q))) return false;
+            return true;
+          });
+          cards = obs.map(p => ({ kind: 'npi', data: p }));
+        } else if (curCat === 'midwife') {
+          if (curMwSub === 'all' || curMwSub === 'curated') {
+            const curatedMw = _D.filter(r => {
+              if (r[11] !== 'midwife') return false;
+              if (!matchesCountyFilter(r[4])) return false;
+              if (q && !(r[1].toLowerCase().includes(q) || r[3].toLowerCase().includes(q) || r[2].toLowerCase().includes(q) || r[4].toLowerCase().includes(q) || r[8].toLowerCase().includes(q))) return false;
+              return true;
+            });
+            cards.push(...curatedMw.map(r => ({ kind: 'curated', data: r })));
+          }
+          if (curMwSub !== 'curated') {
+            const npiMw = npiProviders.filter(p => {
+              if (p.role !== 'midwife') return false;
+              if (curMwSub === 'hospital_clinic' && p.setting !== 'hospital_clinic') return false;
+              if (curMwSub === 'home_birth_center' && p.setting !== 'home_birth_center') return false;
+              if (!matchesCountyFilter(p.county)) return false;
+              if (q && !(p.name.toLowerCase().includes(q) || p.city.toLowerCase().includes(q) || p.county.toLowerCase().includes(q) || p.addr.toLowerCase().includes(q) || p.cred.toLowerCase().includes(q))) return false;
+              return true;
+            });
+            cards.push(...npiMw.map(p => ({ kind: 'npi', data: p })));
+          }
+        } else {
+          const curated = _D.filter(r => {
+            if (curCat !== 'All' && r[11] !== curCat) return false;
+            if (!matchesCountyFilter(r[4])) return false;
+            if (q && !(r[1].toLowerCase().includes(q) || r[3].toLowerCase().includes(q) || r[2].toLowerCase().includes(q) || r[8].toLowerCase().includes(q) || r[4].toLowerCase().includes(q))) return false;
+            return true;
+          });
+          cards.push(...curated.map(r => ({ kind: 'curated', data: r })));
+
+          // If user typed a search query in "All", also search across all 577 NPI midwives & OB-GYNs!
+          if (curCat === 'All' && q.length >= 2 && npiProviders.length) {
+            const matchedNpi = npiProviders.filter(p =>
+              matchesCountyFilter(p.county) &&
+              (p.name.toLowerCase().includes(q) || p.city.toLowerCase().includes(q) || p.sub.toLowerCase().includes(q) || p.cred.toLowerCase().includes(q))
+            );
+            cards.push(...matchedNpi.map(p => ({ kind: 'npi', data: p })));
+          }
+        }
+
+        const total = cards.length;
+        const showing = curCat === 'All' && !q ? cards : cards.slice(0, visibleLimit);
+        $('u-result-count').textContent = total === showing.length
+          ? `Showing ${total} ${total === 1 ? 'provider' : 'providers'}`
+          : `Showing ${showing.length} of ${total} providers`;
+
+        if (!total) {
           grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:44px 20px;background:var(--surface);border-radius:var(--radius-md);border:1px dashed var(--border-strong);color:var(--ink-soft);">No providers match your filters yet. Try clearing your search or choosing "All Utah Counties".</div>';
+          loadMoreWrap.style.display = 'none';
           return;
         }
 
-        grid.innerHTML = filtered.map(r => {
-          const [id, name, sys, city, county, type, nicu, tubs, vbac, rating, url, cat, email, video] = r;
-          const pillClass = cat === 'hospital' ? 'pill-hospital' : cat === 'birth_center' ? 'pill-birthcenter' : cat === 'midwife' ? 'pill-midwife' : 'pill-photographer';
-          const isFeatured = sys.includes('Featured') || name.includes('Host') || sys.includes('Partner');
-          const videoBadge = video ? `<span class="type-pill pill-video">${video}</span>` : '';
-          const emailBtn = email ? `<a href="mailto:${email}?subject=Inquiry%20via%20Utah%20Birth%20Guide" class="prov-link-btn subtle">Email</a>` : '';
-          const hasVbac = vbac.includes('Allows VBAC') || vbac.includes('VBAC');
+        grid.innerHTML = showing.map(item => item.kind === 'curated' ? buildCuratedCard(item.data) : buildNpiCard(item.data)).join('');
 
-          return `
-            <article class="prov-card ${isFeatured ? 'featured' : ''}">
-              <div>
-                <div class="prov-top">
-                  <div class="prov-badges">
-                    <span class="type-pill ${pillClass}">${type}</span>
-                    ${videoBadge}
-                  </div>
-                  <span class="prov-rating">${rating}</span>
-                </div>
-                <h2 class="prov-name"><a href="${url}" target="_blank" rel="noopener">${name}</a></h2>
-                <p class="prov-sub">${sys}</p>
-              </div>
-
-              <div class="prov-specs">
-                <div class="spec-item">
-                  <span>VBAC / Care Focus</span>
-                  <strong class="${hasVbac ? 'spec-vbac' : ''}">${vbac}</strong>
-                </div>
-                <div class="spec-item">
-                  <span>Water &amp; Support</span>
-                  <strong>${tubs}</strong>
-                </div>
-                <div class="spec-item">
-                  <span>NICU / Backup</span>
-                  <strong>${nicu}</strong>
-                </div>
-                <div class="spec-item">
-                  <span>Region</span>
-                  <strong>${county}</strong>
-                </div>
-              </div>
-
-              <div class="prov-actions">
-                <span class="prov-location">${city}</span>
-                <div class="prov-btn-row">
-                  ${emailBtn}
-                  <a href="${url}" target="_blank" rel="noopener" class="prov-link-btn">Visit Website &#8599;</a>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
+        if (total > showing.length) {
+          loadMoreWrap.style.display = 'block';
+          loadMoreBtn.textContent = `Load More Providers (${showing.length} of ${total} shown)`;
+        } else {
+          loadMoreWrap.style.display = 'none';
+        }
       }
 
-      window.uCat = function (c) { curCat = c; syncCategoryButtons(); uRender(); };
-      window.uCounty = function (co) { curCounty = co; uRender(); };
-      window.uSearch = function (q) { curQuery = q.trim(); uRender(); };
+      window.uCat = function (c) { curCat = c; visibleLimit = 24; syncCategoryButtons(); uRender(); };
+      window.uMwSub = function (s) { curMwSub = s; visibleLimit = 24; syncCategoryButtons(); uRender(); };
+      window.uCounty = function (co) { curCounty = co; visibleLimit = 24; uRender(); };
+      window.uSearch = function (q) { curQuery = q.trim(); visibleLimit = 24; uRender(); };
+      window.uLoadMore = function () { visibleLimit += 24; uRender(); };
+
+      // Load full CMS NPI Utah Midwives + OB-GYNs dataset
+      fetch('assets/data/utah-providers.json')
+        .then(r => r.json())
+        .then(d => {
+          npiProviders = d.providers || [];
+          if (d.counts) {
+            const mwPill = $('pill-midwife');
+            const obPill = $('pill-obgyn');
+            if (mwPill) mwPill.textContent = `Midwives (${11 + d.counts.midwives_total})`;
+            if (obPill) obPill.textContent = `OB-GYN Doctors (${d.counts.obgyns})`;
+          }
+          uRender();
+        })
+        .catch(() => {});
 
       window.uTLS = function (e) {
         e.preventDefault();
