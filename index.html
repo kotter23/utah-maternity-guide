@@ -4,12 +4,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Utah Birth Guide | Calm Maternity Resources for Expecting Mothers</title>
-  <meta name="description" content="A calm, simple resource for expecting mothers in Utah: find your ideal birth place, pack a natural non-toxic birth bag, and explore 50+ verified Utah hospitals, birth centers, midwives, and birth photographers.">
+  <meta name="description" content="A calm, simple resource for expecting mothers in Utah: find your ideal birth place, pack a natural non-toxic birth bag, and explore verified Utah hospitals, birth centers, 430+ midwives, and 150+ OB-GYNs.">
+  <link rel="canonical" href="https://utahbirthguide.com/">
+  <meta property="og:site_name" content="The Utah Birth Guide">
+  <meta property="og:title" content="The Utah Birth Guide | Calm Maternity Resources for Expecting Mothers">
+  <meta property="og:description" content="Compare 28 Utah hospitals &amp; birth centers, explore 430+ licensed midwives and 150+ OB-GYNs, and pack a clean non-toxic birth bag.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://utahbirthguide.com/">
+  <meta property="og:image" content="https://utahbirthguide.com/assets/images/hero-maternity.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/editorial.css">
   <style>
+    /* Hospital Guides Grid */
+    .guides-band {
+      padding: 16px 0 64px;
+    }
+
+    .guides-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .guides-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 980px) {
+      .guides-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .hosp-chip {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .hosp-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--clay);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .hosp-chip-city {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    .hosp-chip-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .hosp-chip-cta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--clay);
+    }
+
     /* Home Hero */
     .home-hero {
       padding: 48px 0 72px;
@@ -501,6 +574,67 @@
       </div>
     </section>
 
+    <!-- Popular Utah Hospital Birth Guides -->
+    <section class="guides-band">
+      <div class="container">
+        <span class="eyebrow">Hospital-by-Hospital Guides</span>
+        <h2 style="font-size:clamp(28px,3.6vw,38px);margin:8px 0 8px;">Compare Utah's most popular birthing hospitals</h2>
+        <p style="font-size:15px;color:var(--ink-soft);max-width:640px;margin:0;">Read calm 2026 guides covering soaking tubs, NICU levels, VBAC policies, doula guidelines, and nearby licensed midwives &amp; OB-GYNs.</p>
+        <div class="guides-grid">
+          <a href="hospitals/utah-valley-hospital-birth-guide.html" class="hosp-chip">
+            <span class="hosp-chip-city">Provo &middot; Utah County</span>
+            <span class="hosp-chip-name">Utah Valley Hospital</span>
+            <span class="hosp-chip-cta">Read Guide &rarr;</span>
+          </a>
+          <a href="hospitals/intermountain-medical-center-birth-guide.html" class="hosp-chip">
+            <span class="hosp-chip-city">Murray &middot; Salt Lake</span>
+            <span class="hosp-chip-name">Intermountain Medical Center</span>
+            <span class="hosp-chip-cta">Read Guide &rarr;</span>
+          </a>
+          <a href="hospitals/university-of-utah-hospital-birth-guide.html" class="hosp-chip">
+            <span class="hosp-chip-city">Salt Lake City</span>
+            <span class="hosp-chip-name">University of Utah Hospital</span>
+            <span class="hosp-chip-cta">Read Guide &rarr;</span>
+          </a>
+          <a href="hospitals/riverton-hospital-birth-guide.html" class="hosp-chip">
+            <span class="hosp-chip-city">Riverton &middot; Salt Lake</span>
+            <span class="hosp-chip-name">Riverton Hospital</span>
+            <span class="hosp-chip-cta">Read Guide &rarr;</span>
+          </a>
+          <a href="hospitals/american-fork-hospital-birth-guide.html" class="hosp-chip">
+            <span class="hosp-chip-city">American Fork</span>
+            <span class="hosp-chip-name">American Fork Hospital</span>
+            <span class="hosp-chip-cta">Read Guide &rarr;</span>
+          </a>
+          <a href="hospitals/timpanogos-regional-hospital-birth-guide.html" class="hosp-chip">
+            <span class="hosp-chip-city">Orem &middot; Utah County</span>
+            <span class="hosp-chip-name">Timpanogos Regional</span>
+            <span class="hosp-chip-cta">Read Guide &rarr;</span>
+          </a>
+          <a href="hospitals/st-marks-hospital-birth-guide.html" class="hosp-chip">
+            <span class="hosp-chip-city">Millcreek &middot; Salt Lake</span>
+            <span class="hosp-chip-name">St. Mark's Hospital</span>
+            <span class="hosp-chip-cta">Read Guide &rarr;</span>
+          </a>
+          <a href="hospitals/layton-hospital-birth-guide.html" class="hosp-chip">
+            <span class="hosp-chip-city">Layton &middot; Davis County</span>
+            <span class="hosp-chip-name">Layton Hospital</span>
+            <span class="hosp-chip-cta">Read Guide &rarr;</span>
+          </a>
+          <a href="hospitals/mckay-dee-hospital-birth-guide.html" class="hosp-chip">
+            <span class="hosp-chip-city">Ogden &middot; Weber County</span>
+            <span class="hosp-chip-name">McKay-Dee Hospital</span>
+            <span class="hosp-chip-cta">Read Guide &rarr;</span>
+          </a>
+          <a href="hospitals/st-george-regional-hospital-birth-guide.html" class="hosp-chip">
+            <span class="hosp-chip-city">St. George &middot; Southern UT</span>
+            <span class="hosp-chip-name">St. George Regional</span>
+            <span class="hosp-chip-cta">Read Guide &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Quiet Provider Callout -->
     <section class="provider-band">
       <div class="container">
@@ -508,9 +642,9 @@
           <div class="provider-copy">
             <span class="eyebrow">For Birth Centers, Doulas, Midwives &amp; Photographers</span>
             <h2>Serve Utah expecting families? Join the directory.</h2>
-            <p>Basic listings are completely free forever. Upgrade anytime for a highlighted Featured Partner badge or exclusive placement inside our Birth Place Quiz results.</p>
+            <p>Claim your practice profile to unlock direct booking links, an Accepting Due Dates badge, or County Spotlight placement inside our Birth Place Quiz results.</p>
           </div>
-          <a href="advertise.html" class="btn btn-dark">List Your Practice &rarr;</a>
+          <a href="advertise.html" class="btn btn-dark">Claim Your Profile &rarr;</a>
         </div>
       </div>
     </section>
@@ -537,9 +671,9 @@
         <div>
           <h4 class="footer-heading">For Birth Professionals</h4>
           <ul class="footer-links">
-            <li><a href="advertise.html">Claim a Free Basic Listing</a></li>
-            <li><a href="advertise.html">Featured Partner ($39/mo)</a></li>
-            <li><a href="advertise.html">Quiz Spotlight ($89/mo)</a></li>
+            <li><a href="advertise.html">Claim Your Practice Profile</a></li>
+            <li><a href="advertise.html?plan=verified">Verified Profile ($29/mo)</a></li>
+            <li><a href="advertise.html?plan=spotlight">County Spotlight ($89/mo)</a></li>
             <li><a href="support.html">Report a Listing Update</a></li>
           </ul>
         </div>

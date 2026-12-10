@@ -114,7 +114,9 @@
       var pName = pCard
         ? (pCard.querySelector(".prov-name, .venue-name, .hospital-name-link")?.textContent || link.textContent || "").trim()
         : (link.textContent || href).trim();
-      var medium = window.location.pathname.indexOf("quiz") !== -1 ? "quiz_match" : "directory";
+      var medium = window.location.pathname.indexOf("quiz") !== -1
+        ? "quiz_match"
+        : (window.location.pathname.indexOf("hospitals") !== -1 ? "hospital_guide" : "directory");
 
       if (shouldAppendUtm(href)) {
         link.setAttribute("href", addUtm(href, medium));

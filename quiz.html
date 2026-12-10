@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Birth Place Match Quiz | The Utah Birth Guide</title>
   <meta name="description" content="Answer 5 simple questions to find the Utah hospital, birth center, or home birth option that fits your birth preferences best.">
+  <link rel="canonical" href="https://utahbirthguide.com/quiz.html">
+  <meta property="og:site_name" content="The Utah Birth Guide">
+  <meta property="og:title" content="Birth Place Match Quiz | The Utah Birth Guide">
+  <meta property="og:description" content="Answer 5 gentle questions to match with the best Utah hospital, birth center, or home birth team for your due date.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://utahbirthguide.com/quiz.html">
+  <meta property="og:image" content="https://utahbirthguide.com/assets/images/birth-suite.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -428,6 +435,40 @@
       border-radius: var(--radius-lg);
       padding: 32px 28px;
       text-align: center;
+    }
+
+    .spotlight-avail-card {
+      background: #FFFDFB;
+      border: 1.5px solid #DFC3B3;
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 4vw, 32px);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .spotlight-avail-card h3 {
+      font-size: clamp(23px, 3vw, 28px);
+      margin: 6px 0 6px;
+    }
+
+    .spotlight-avail-card p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: 0 0 18px;
+      max-width: 600px;
+    }
+
+    .spotlight-inline-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .spotlight-inline-form {
+        grid-template-columns: 1fr 1fr 1fr auto;
+        align-items: end;
+      }
     }
 
     /* Matched Midwives & OB-GYNs Panel */
@@ -952,6 +993,27 @@
             </div>
           </div>
 
+          <!-- County Spotlight Availability Inquiry -->
+          <div class="spotlight-avail-card" id="abm-avail-box">
+            <span class="eyebrow">Skip Emailing 10 People</span>
+            <h3 id="abm-avail-title">Check Due-Date Openings Near Your Match</h3>
+            <p id="abm-avail-sub">Looking for a supportive birth doula or documentary photographer who knows your matched birth place? Share your due month once to check availability with verified local partners.</p>
+            <form class="spotlight-inline-form" onsubmit="abmSubmitAvailability(event)">
+              <input type="text" class="field-input" id="abm-av-due" placeholder="Due Month (e.g. Nov 2026)" required>
+              <input type="email" class="field-input" id="abm-av-email" placeholder="Your Email Address" required>
+              <select class="field-input" id="abm-av-need">
+                <option value="Birth Doula">Birth Doula</option>
+                <option value="Birth Photographer">Birth Photographer / Film</option>
+                <option value="Both Doula & Photographer">Both Doula &amp; Photographer</option>
+                <option value="Midwife Consultation">Midwife Consultation</option>
+              </select>
+              <button type="submit" class="btn btn-primary" id="abm-av-btn" style="min-height:46px;white-space:nowrap;">Check Openings &rarr;</button>
+            </form>
+            <div id="abm-av-success" style="display:none;margin-top:12px;background:var(--sage-soft);color:#2E482C;padding:11px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;">
+              Sent! We'll check openings for your due month with verified partners in your county and reply by email.
+            </div>
+          </div>
+
           <div class="consult-card">
             <h3 id="abm-consult-title">Still have an unanswered question?</h3>
             <p id="abm-consult-sub">Jump straight to local Utah hospitals, doulas, and birth photographers—or send our support team a question anytime.</p>
@@ -1042,9 +1104,9 @@
         <div>
           <h4 class="footer-heading">For Birth Professionals</h4>
           <ul class="footer-links">
-            <li><a href="advertise.html">Claim a Free Basic Listing</a></li>
-            <li><a href="advertise.html">Featured Partner ($39/mo)</a></li>
-            <li><a href="advertise.html">Quiz Spotlight ($89/mo)</a></li>
+            <li><a href="advertise.html">Claim Your Practice Profile</a></li>
+            <li><a href="advertise.html?plan=verified">Verified Profile ($29/mo)</a></li>
+            <li><a href="advertise.html?plan=spotlight">County Spotlight ($89/mo)</a></li>
             <li><a href="support.html">Report a Listing Update</a></li>
           </ul>
         </div>
@@ -1307,6 +1369,22 @@
         document.getElementById('abm-banner-sub-text').textContent = 'Based on your comfort priorities, support preferences, and Utah location.';
       }
 
+      const HOSPITAL_GUIDES = {
+        uvh: 'hospitals/utah-valley-hospital-birth-guide.html',
+        imc: 'hospitals/intermountain-medical-center-birth-guide.html',
+        uofu: 'hospitals/university-of-utah-hospital-birth-guide.html',
+        riverton: 'hospitals/riverton-hospital-birth-guide.html',
+        afh: 'hospitals/american-fork-hospital-birth-guide.html',
+        timpanogos: 'hospitals/timpanogos-regional-hospital-birth-guide.html',
+        stmarks: 'hospitals/st-marks-hospital-birth-guide.html',
+        layton: 'hospitals/layton-hospital-birth-guide.html',
+        mckaydee: 'hospitals/mckay-dee-hospital-birth-guide.html',
+        stgeorge: 'hospitals/st-george-regional-hospital-birth-guide.html'
+      };
+
+      const primaryGuide = HOSPITAL_GUIDES[primary.id];
+      const secondaryGuide = HOSPITAL_GUIDES[secondary.id];
+
       const container = document.getElementById('abm-match-cards-container');
       if (isHomeBirth && !isHighRisk) {
         container.innerHTML = `
@@ -1314,7 +1392,7 @@
             <span class="match-pill primary">Your #1 Match · Home Birth</span>
             <h3 class="venue-name">Utah Licensed Home Birth Midwifery</h3>
             <p class="venue-meta">Private care in your own home &middot; Full autonomy &amp; water birth</p>
-            <a href="directory.html?cat=midwife" class="venue-link">Browse 11 Verified Utah Midwives &rarr;</a>
+            <a href="directory.html?cat=midwife" class="venue-link">Browse Verified Utah Midwives &rarr;</a>
             <div class="spec-badges">
               <span class="spec-tag sage">DOPL Licensed LDEM / CPM</span>
               <span class="spec-tag slate">Water Birth Ready</span>
@@ -1333,7 +1411,10 @@
             <span class="match-pill secondary">Recommended Nearby Backup</span>
             <h4 class="venue-name" style="font-size:24px;">${primary.name}</h4>
             <p class="venue-meta">${primary.city} &middot; ${primary.system}</p>
-            <a href="${primary.url}" target="_blank" rel="noopener" class="venue-link">Visit Official L&amp;D Page &#8599;</a>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;">
+              ${primaryGuide ? `<a href="${primaryGuide}" class="venue-link">Read Full Birth Guide &rarr;</a>` : ''}
+              <a href="${primary.url}" target="_blank" rel="noopener" class="venue-link">Visit Official L&amp;D Page &#8599;</a>
+            </div>
             <div class="spec-badges">
               <span class="spec-tag">${primary.nicu}</span>
               <span class="spec-tag ${primary.vbacAllowed ? 'sage' : ''}">${primary.vbacAllowed ? 'Allows VBAC' : 'Consult Team'}</span>
@@ -1350,7 +1431,10 @@
             <span class="match-pill primary">Your #1 Match</span>
             <h3 class="venue-name">${primary.name}</h3>
             <p class="venue-meta">${primary.city} &middot; ${primary.system}</p>
-            <a href="${primary.url}" target="_blank" rel="noopener" class="venue-link">Visit Official L&amp;D Page &#8599;</a>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;">
+              ${primaryGuide ? `<a href="${primaryGuide}" class="venue-link">Read Full ${primary.name} Guide &rarr;</a>` : ''}
+              <a href="${primary.url}" target="_blank" rel="noopener" class="venue-link">Visit Official L&amp;D Page &#8599;</a>
+            </div>
             <div class="spec-badges">
               <span class="spec-tag">${primary.nicu}</span>
               <span class="spec-tag ${primary.waterBirth ? 'slate' : ''}">${primary.tubs}</span>
@@ -1371,7 +1455,10 @@
             <span class="match-pill secondary">Strong Alternative</span>
             <h4 class="venue-name" style="font-size:24px;">${secondary.name}</h4>
             <p class="venue-meta">${secondary.city} &middot; ${secondary.system}</p>
-            <a href="${secondary.url}" target="_blank" rel="noopener" class="venue-link">Visit Official L&amp;D Page &#8599;</a>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;">
+              ${secondaryGuide ? `<a href="${secondaryGuide}" class="venue-link">Read Full Birth Guide &rarr;</a>` : ''}
+              <a href="${secondary.url}" target="_blank" rel="noopener" class="venue-link">Visit Official L&amp;D Page &#8599;</a>
+            </div>
             <div class="spec-badges">
               <span class="spec-tag">${secondary.nicu}</span>
               <span class="spec-tag ${secondary.waterBirth ? 'slate' : ''}">${secondary.tubs}</span>
@@ -1387,6 +1474,18 @@
             </div>
           </div>
         `;
+      }
+
+      // Pre-fill due date & email into Spotlight Availability card if already provided
+      const avTitle = document.getElementById('abm-avail-title');
+      if (avTitle) avTitle.textContent = `Check Due-Date Openings in ${primary.county}`;
+      if (clientData.dueDate) {
+        const avDue = document.getElementById('abm-av-due');
+        if (avDue) avDue.value = clientData.dueDate;
+      }
+      if (clientData.email) {
+        const avEmail = document.getElementById('abm-av-email');
+        if (avEmail) avEmail.value = clientData.email;
       }
 
       document.getElementById('abm-consult-title').textContent = isHomeBirth
@@ -1507,6 +1606,37 @@
       if (obLink) obLink.href = `directory.html?cat=obgyn&county=${countyParam}`;
     }
 
+    function abmSubmitAvailability(e) {
+      e.preventDefault();
+      const due = document.getElementById('abm-av-due').value.trim();
+      const email = document.getElementById('abm-av-email').value.trim();
+      const need = document.getElementById('abm-av-need').value;
+      const btn = document.getElementById('abm-av-btn');
+      const matchName = abmCurrentMatch ? abmCurrentMatch.primary.name : 'Utah Birth Match';
+      const county = abmCurrentMatch ? abmCurrentMatch.primary.county : 'Utah';
+
+      btn.disabled = true;
+      btn.textContent = 'Sent';
+      document.getElementById('abm-av-success').style.display = 'block';
+
+      if (typeof window.UBGTrack === 'function') {
+        window.UBGTrack('availability_inquiry_submitted', { county: county, need: need, target: matchName, source: 'quiz_results' });
+      }
+
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          type: 'quiz_lead',
+          name: clientData.name || 'Quiz Visitor',
+          email: email,
+          due_date: 'Availability: ' + due,
+          match_name: `${county} — ${need} (near ${matchName})`
+        })
+      }).catch(() => {});
+    }
+
     function abmRestartQuiz() {
       currentStep = 0;
       document.getElementById('abm-quiz-card').style.display = 'block';
@@ -1574,11 +1704,23 @@
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:32px;color:#8A7F76;">No locations match that filter. Try clearing your search.</td></tr>';
         return;
       }
+      const COMPARE_GUIDES = {
+        uvh: 'hospitals/utah-valley-hospital-birth-guide.html',
+        imc: 'hospitals/intermountain-medical-center-birth-guide.html',
+        uofu: 'hospitals/university-of-utah-hospital-birth-guide.html',
+        riverton: 'hospitals/riverton-hospital-birth-guide.html',
+        afh: 'hospitals/american-fork-hospital-birth-guide.html',
+        timpanogos: 'hospitals/timpanogos-regional-hospital-birth-guide.html',
+        stmarks: 'hospitals/st-marks-hospital-birth-guide.html',
+        layton: 'hospitals/layton-hospital-birth-guide.html',
+        mckaydee: 'hospitals/mckay-dee-hospital-birth-guide.html',
+        stgeorge: 'hospitals/st-george-regional-hospital-birth-guide.html'
+      };
       tbody.innerHTML = list.map(v => `
         <tr>
           <td>
-            <a href="${v.url}" target="_blank" rel="noopener" class="hospital-name-link">${v.name} &#8599;</a>
-            <span class="mini-sub">${v.system}</span>
+            <a href="${COMPARE_GUIDES[v.id] || v.url}" ${COMPARE_GUIDES[v.id] ? '' : 'target="_blank" rel="noopener"'} class="hospital-name-link">${v.name} ${COMPARE_GUIDES[v.id] ? '&rarr;' : '&#8599;'}</a>
+            <span class="mini-sub">${v.system}${COMPARE_GUIDES[v.id] ? ' &middot; Full 2026 Birth Guide' : ''}</span>
           </td>
           <td>${v.city}<span class="mini-sub">${v.county}</span></td>
           <td>

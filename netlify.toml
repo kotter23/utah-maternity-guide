@@ -30,3 +30,53 @@
   from = "/support"
   to = "/support.html"
   status = 200
+
+[[redirects]]
+  from = "/hospitals/utah-valley-hospital-birth-guide"
+  to = "/hospitals/utah-valley-hospital-birth-guide.html"
+  status = 200
+
+[[redirects]]
+  from = "/hospitals/intermountain-medical-center-birth-guide"
+  to = "/hospitals/intermountain-medical-center-birth-guide.html"
+  status = 200
+
+[[redirects]]
+  from = "/hospitals/university-of-utah-hospital-birth-guide"
+  to = "/hospitals/university-of-utah-hospital-birth-guide.html"
+  status = 200
+
+[[redirects]]
+  from = "/hospitals/riverton-hospital-birth-guide"
+  to = "/hospitals/riverton-hospital-birth-guide.html"
+  status = 200
+
+[[redirects]]
+  from = "/hospitals/american-fork-hospital-birth-guide"
+  to = "/hospitals/american-fork-hospital-birth-guide.html"
+  status = 200
+
+[[redirects]]
+  from = "/hospitals/timpanogos-regional-hospital-birth-guide"
+  to = "/hospitals/timpanogos-regional-hospital-birth-guide.html"
+  status = 200
+
+[[redirects]]
+  from = "/hospitals/st-marks-hospital-birth-guide"
+  to = "/hospitals/st-marks-hospital-birth-guide.html"
+  status = 200
+
+[[redirects]]
+  from = "/hospitals/layton-hospital-birth-guide"
+  to = "/hospitals/layton-hospital-birth-guide.html"
+  status = 200
+
+[[redirects]]
+  from = "/hospitals/mckay-dee-hospital-birth-guide"
+  to = "/hospitals/mckay-dee-hospital-birth-guide.html"
+  status = 200
+
+[[redirects]]
+  from = "/hospitals/st-george-regional-hospital-birth-guide"
+  to = "/hospitals/st-george-regional-hospital-birth-guide.html"
+  status = 200
