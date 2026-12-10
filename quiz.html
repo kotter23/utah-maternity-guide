@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Birth Place Match Quiz | Utah Birth Guide</title>
+  <title>Birth Place Match Quiz | The Utah Birth Guide</title>
   <meta name="description" content="Answer 5 simple questions to find the Utah hospital, birth center, or home birth option that fits your birth preferences best.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -820,8 +820,8 @@
   <header class="site-header">
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">
-        <span class="brand-eyebrow">Statewide Maternity Resource</span>
-        <span class="brand-name">Utah Birth Guide</span>
+        <span class="brand-eyebrow">For Expecting Mothers</span>
+        <span class="brand-name">The Utah Birth Guide</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="index.html" class="nav-link">Home</a>
@@ -905,7 +905,7 @@
             </div>
             <div class="privacy-note">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#586E56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-              <span>Your privacy is protected. No spam ever—sent directly from Utah Birth Guide.</span>
+              <span>Your privacy is protected. No spam ever—sent directly from The Utah Birth Guide.</span>
             </div>
           </div>
 
@@ -1025,7 +1025,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="footer-brand">Utah Birth Guide</div>
+          <div class="footer-brand">The Utah Birth Guide</div>
           <p class="footer-desc">
             An independent, calm maternity resource built to help Utah expecting mothers compare birthing locations, pack cleanly, and connect with trusted local birth professionals.
           </p>
@@ -1050,7 +1050,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <div>&copy; 2026 Utah Birth Guide</div>
+        <div>&copy; 2026 The Utah Birth Guide &middot; utahbirthguide.com</div>
         <div>Informational resource only, not medical advice. Amazon affiliate links help keep this guide free.</div>
       </div>
     </div>
@@ -1467,7 +1467,7 @@
 
       const grid = document.getElementById('abm-clinicians-grid');
       if (!pool.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--ink-soft);background:var(--surface-warm);border-radius:var(--radius-sm);border:1px dashed var(--border-strong);">No direct listings in this specific tab for ${primary.county}. Explore our full statewide directory below.</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--ink-soft);background:var(--surface-warm);border-radius:var(--radius-sm);border:1px dashed var(--border-strong);">No direct listings in this specific tab for ${primary.county}. Explore our full Utah directory below.</div>`;
       } else {
         grid.innerHTML = pool.slice(0, 6).map(p => {
           const sameCity = p.city.toLowerCase().includes(cityShort);
