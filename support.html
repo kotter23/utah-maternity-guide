@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask a Question &amp; Support | Utah Birth Guide</title>
+  <meta name="description" content="Have an unanswered question about Utah hospitals, birth centers, midwives, doulas, or packing for birth? Browse quick answers or send our team a question.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/editorial.css">
+  <style>
+    .support-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 880px) {
+      .support-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .support-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(26px, 4.5vw, 42px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .support-card h2 {
+      font-size: clamp(26px, 3.2vw, 34px);
+      margin: 6px 0 8px;
+    }
+
+    .support-card > p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin: 0 0 24px;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-two {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .form-two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-label .req {
+      color: var(--clay);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--surface-warm);
+      transition: border-color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .field-textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--clay);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(181, 106, 78, 0.12);
+    }
+
+    .support-notice {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-top: 4px;
+    }
+
+    .success-box {
+      display: none;
+      background: var(--sage-soft);
+      border: 1px solid #C8DAC5;
+      color: #2E482C;
+      padding: 15px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 12px;
+    }
+
+    /* Right column: Quick Jumps + FAQ */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .jump-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .jump-card h3 {
+      font-size: 24px;
+      margin: 6px 0 8px;
+    }
+
+    .jump-card p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin: 0 0 18px;
+    }
+
+    .jump-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .jump-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.2s var(--ease);
+    }
+
+    .jump-link:hover {
+      border-color: var(--clay);
+      color: var(--clay-dark);
+      transform: translateX(3px);
+    }
+
+    .jump-link span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-section {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .faq-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .faq-head h2 {
+      font-size: clamp(28px, 3.6vw, 38px);
+      margin: 8px 0 8px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 18px 22px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--clay);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      padding: 0 22px 20px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-eyebrow">Statewide Maternity Resource</span>
+        <span class="brand-name">Utah Birth Guide</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="quiz.html" class="nav-link">Birth Place Quiz</a>
+        <a href="checklist.html" class="nav-link">Packing List</a>
+        <a href="directory.html" class="nav-link">Providers</a>
+        <a href="support.html" class="nav-link active">Support</a>
+        <a href="advertise.html" class="nav-cta">For Providers</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="quiz.html" class="nav-link">Birth Place Quiz</a>
+      <a href="checklist.html" class="nav-link">Natural Packing List</a>
+      <a href="directory.html" class="nav-link">Utah Provider Directory</a>
+      <a href="support.html" class="nav-link active">Ask a Question &amp; Support</a>
+      <a href="advertise.html" class="nav-cta">For Birth Providers</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Expecting Mother Support</span>
+        <h1 class="page-hero-title">Have an unanswered question?</h1>
+        <p class="page-hero-sub">
+          Preparing for birth brings up a hundred small questions. Browse quick Utah answers below, jump directly to local providers, or send our team a note.
+        </p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="support-layout">
+        <!-- Support Question Form -->
+        <div class="support-card">
+          <span class="eyebrow">Send a Message</span>
+          <h2>Ask Utah Birth Guide</h2>
+          <p>Not sure which hospital fits your birth plan, looking for a VBAC-friendly provider, or noticed a hospital policy change? Ask us here.</p>
+
+          <form id="support-form" class="form-stack" onsubmit="handleSupportSubmit(event)">
+            <div class="form-two">
+              <div class="field-group">
+                <label class="field-label" for="s-name">Your Name <span class="req">*</span></label>
+                <input type="text" id="s-name" class="field-input" placeholder="e.g. Emily" required>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s-email">Email Address <span class="req">*</span></label>
+                <input type="email" id="s-email" class="field-input" placeholder="you@example.com" required>
+              </div>
+            </div>
+
+            <div class="form-two">
+              <div class="field-group">
+                <label class="field-label" for="s-topic">Topic <span class="req">*</span></label>
+                <select id="s-topic" class="field-select" required>
+                  <option value="Choosing a Hospital or Birth Center">Choosing a Hospital or Birth Center</option>
+                  <option value="Finding a Midwife or OB-GYN">Finding a Midwife or OB-GYN</option>
+                  <option value="Finding a Doula or Birth Photographer">Finding a Doula or Birth Photographer</option>
+                  <option value="Packing List Question">Packing List Question</option>
+                  <option value="Update or Correction to Directory">Update or Correction to Directory</option>
+                  <option value="Other Question">Other Question</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s-county">Your Utah Area</label>
+                <select id="s-county" class="field-select">
+                  <option value="Utah County">Utah County</option>
+                  <option value="Salt Lake County">Salt Lake County</option>
+                  <option value="Davis / Weber County">Davis / Weber County</option>
+                  <option value="Southern Utah (St. George / Cedar City)">Southern Utah (St. George / Cedar City)</option>
+                  <option value="Northern / Summit / Cache">Northern / Summit / Cache</option>
+                  <option value="Central Utah / Other">Central Utah / Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="s-question">Your Question <span class="req">*</span></label>
+              <textarea id="s-question" class="field-textarea" placeholder="Tell us what you are wondering about—due month, hospital or birth center you're considering, or the kind of provider you're hoping to find..." required></textarea>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary" id="s-submit-btn">Send Question to Support</button>
+              <p class="support-notice">
+                We reply personally with helpful local information. Please note: Utah Birth Guide provides informational resources only—for medical advice or urgent pregnancy concerns, always contact your OB, midwife, or hospital triage line.
+              </p>
+              <div class="success-box" id="s-success" role="status">
+                Thank you—your question has been received. Our Utah Birth Guide team will follow up by email soon.
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Quick Jump Column -->
+        <div class="side-stack">
+          <div class="jump-card">
+            <span class="eyebrow">Skip Straight To</span>
+            <h3>Jump directly to local options</h3>
+            <p>Already know what you're looking for? Head straight into the filtered Utah directory.</p>
+            <div class="jump-list">
+              <a href="directory.html?cat=hospital" class="jump-link">Utah Birthing Hospitals <span>28 locations &rarr;</span></a>
+              <a href="directory.html?cat=birth_center" class="jump-link">Freestanding Birth Centers <span>6 centers &rarr;</span></a>
+              <a href="directory.html?cat=midwife" class="jump-link">Licensed Utah Midwives <span>430+ CNM &amp; LDEM &rarr;</span></a>
+              <a href="directory.html?cat=obgyn" class="jump-link">Utah OB-GYN Physicians <span>150+ doctors &rarr;</span></a>
+              <a href="directory.html?cat=photographer" class="jump-link">Doulas &amp; Birth Photographers <span>Browse pros &rarr;</span></a>
+              <a href="checklist.html" class="jump-link">Natural Birth Packing List <span>28 clean items &rarr;</span></a>
+            </div>
+          </div>
+
+          <div class="jump-card" style="background:var(--surface);">
+            <span class="eyebrow">License Verification</span>
+            <h3>Verify any Utah provider</h3>
+            <p>You can confirm any Utah midwife or doctor's active license status in seconds through the official state database.</p>
+            <a href="https://secure.utah.gov/llv/search/index.html" target="_blank" rel="noopener" class="btn btn-secondary" style="width:100%;">Open Utah DOPL Lookup &#8599;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Common Questions FAQ -->
+      <section class="faq-section">
+        <div class="faq-head">
+          <span class="eyebrow">Quick Answers</span>
+          <h2>Common questions from Utah expecting mothers</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is the difference between a CNM and an LDEM midwife in Utah?</summary>
+            <div class="faq-answer">
+              A <strong>CNM (Certified Nurse-Midwife)</strong> is an advanced practice registered nurse who typically delivers inside hospitals (and some clinics) and can prescribe medications and epidurals. An <strong>LDEM (Licensed Direct-Entry Midwife)</strong> or <strong>CPM</strong> specializes in out-of-hospital births—attending home births and freestanding birth center deliveries across Utah. Both are licensed by Utah DOPL.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do Utah hospitals allow actual water birth, or only labor soaking tubs?</summary>
+            <div class="faq-answer">
+              Most Utah hospitals offer private soaking tubs for <strong>labor hydrotherapy</strong> (pain relief during contractions), but require mothers to step out of the tub for the actual delivery. If delivering directly in the water is important to you, freestanding birth centers (such as Freya Birth, Wasatch Midwifery, Two Leaves, Utah Birth Suites, My Family Birth Center, and The Birth Sweet) and licensed home birth midwives specialize in full water birth.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I confirm if a specific OB-GYN or midwife delivers at my chosen hospital?</summary>
+            <div class="faq-answer">
+              Hospital admitting privileges can shift when clinicians change clinics. After choosing a hospital in our Birth Place Quiz, browse nearby CNMs and OB-GYNs in that city and ask two quick questions when calling their front desk: <em>“Which hospitals do you currently deliver at?”</em> and <em>“Who covers deliveries if you are off-call when I go into labor?”</em>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>When should I pack my hospital or home birth bag?</summary>
+            <div class="faq-answer">
+              Most Utah midwives and doulas recommend gathering essentials around <strong>34–36 weeks</strong> so you aren't scrambling if baby arrives early. Our <a href="checklist.html" style="color:var(--clay);font-weight:600;">Natural Packing List</a> saves your progress automatically on your phone so you can check items off a few at a time.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is Utah Birth Guide free for expecting mothers?</summary>
+            <div class="faq-answer">
+              Yes—every tool on Utah Birth Guide (the Birth Place Quiz, Natural Packing List, and 600+ Provider Directory) is 100% free for expecting families. The guide is supported by optional Amazon affiliate links on the packing list and clearly labeled Featured listings from local birth professionals.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Utah Birth Guide</div>
+          <p class="footer-desc">
+            An independent, calm maternity resource built to help Utah expecting mothers compare birthing locations, pack cleanly, and connect with trusted local birth professionals.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-heading">For Expecting Mothers</h4>
+          <ul class="footer-links">
+            <li><a href="quiz.html">Birth Place Match Quiz</a></li>
+            <li><a href="checklist.html">Natural Packing Checklist</a></li>
+            <li><a href="directory.html">Utah Provider Directory</a></li>
+            <li><a href="support.html">Ask a Question &amp; Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">For Birth Professionals</h4>
+          <ul class="footer-links">
+            <li><a href="advertise.html">Claim a Free Basic Listing</a></li>
+            <li><a href="advertise.html">Featured Partner ($39/mo)</a></li>
+            <li><a href="advertise.html">Quiz Spotlight ($89/mo)</a></li>
+            <li><a href="support.html">Report a Listing Update</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Utah Birth Guide</div>
+        <div>Informational resource only, not medical advice. Amazon affiliate links help keep this guide free.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+  <script>
+    (function () {
+      // Pre-fill context if arriving from Quiz Results (?context=Utah+Valley+Hospital)
+      const params = new URLSearchParams(window.location.search);
+      const ctx = params.get('context');
+      if (ctx) {
+        const qBox = document.getElementById('s-question');
+        if (qBox && !qBox.value) {
+          qBox.placeholder = `Ask us anything about ${ctx}, nearby midwives/OBs, or your birth plan...`;
+        }
+      }
+
+      window.handleSupportSubmit = function (e) {
+        e.preventDefault();
+        const btn = document.getElementById('s-submit-btn');
+        btn.disabled = true;
+        btn.textContent = 'Sending Question...';
+
+        const payload = {
+          type: 'quiz_lead',
+          name: document.getElementById('s-name').value.trim(),
+          email: document.getElementById('s-email').value.trim(),
+          due_date: 'Support: ' + document.getElementById('s-topic').value,
+          match_name: document.getElementById('s-county').value + ' — ' + document.getElementById('s-question').value.trim()
+        };
+
+        const hook = 'https://script.google.com/macros/s/AKfycbzH6LuyDiJKTncPWDeY-rsWafVGlkwmVfKgs84g2S5lZoSj-O9ri-HgfdKShrPtI2kl/exec';
+        fetch(hook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(payload)
+        }).finally(function () {
+          document.getElementById('s-success').style.display = 'block';
+          btn.textContent = 'Question Sent';
+        });
+      };
+    })();
+  </script>
+</body>
+</html>
