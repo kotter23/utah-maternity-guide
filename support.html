@@ -466,6 +466,7 @@
   </footer>
 
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/analytics.js"></script>
   <script>
     (function () {
       // Pre-fill context if arriving from Quiz Results (?context=Utah+Valley+Hospital)
@@ -493,6 +494,9 @@
         };
 
         const hook = 'https://script.google.com/macros/s/AKfycbzH6LuyDiJKTncPWDeY-rsWafVGlkwmVfKgs84g2S5lZoSj-O9ri-HgfdKShrPtI2kl/exec';
+        if (typeof window.UBGTrack === 'function') {
+          window.UBGTrack('support_question_submitted', { topic: document.getElementById('s-topic').value, county: document.getElementById('s-county').value });
+        }
         fetch(hook, {
           method: 'POST',
           mode: 'no-cors',

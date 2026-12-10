@@ -1057,6 +1057,7 @@
   </footer>
 
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/analytics.js"></script>
   <script>
     const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzH6LuyDiJKTncPWDeY-rsWafVGlkwmVfKgs84g2S5lZoSj-O9ri-HgfdKShrPtI2kl/exec';
 
@@ -1398,6 +1399,14 @@
       if (supportBtn) supportBtn.href = supportUrl;
 
       // Render matched Midwives & OB-GYNs for this venue/region
+      if (typeof window.UBGTrack === 'function') {
+        window.UBGTrack('quiz_match_generated', {
+          primary_match: matchLabel,
+          county: primary.county,
+          setting: userAnswers.setting || '',
+          vbac: isVBAC
+        });
+      }
       abmCurrentMatch = { primary, isHomeBirth, isHighRisk };
       abmActiveClinicianTab = (isHomeBirth || primary.isBirthCenter) && !isHighRisk ? 'ldem' : (userAnswers.setting === 'hosp_high' || isHighRisk ? 'obgyn' : 'cnm');
       abmRenderClinicians();
